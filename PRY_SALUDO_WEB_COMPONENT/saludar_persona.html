@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saludar persona con variable</title>
+</head>
+
+<body>
+    <script>
+       
+        class SaludarPersona extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            connectedCallback() {
+                let nombre = this.getAttribute('nombre') || "Sin nombre";
+                this.shadowRoot.innerHTML = `<h1>${nombre}</h1>`;
+            }
+        }
+
+        
+        class MostrarEdad extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            connectedCallback() {
+                let edad = this.getAttribute('edad') || "Sin edad";
+                this.shadowRoot.innerHTML = `<p>Edad: ${edad}</p>`;
+            }
+        }
+
+        
+        customElements.define('saludar-persona', SaludarPersona);
+        customElements.define('mostrar-edad', MostrarEdad);
+    </script>
+
+   
+    <saludar-persona nombre="Diego Mosquera"></saludar-persona>
+    <mostrar-edad edad="22"></mostrar-edad>
+
+    <saludar-persona nombre="Diego David"></saludar-persona>
+    <mostrar-edad edad="30"></mostrar-edad>
+
+    <saludar-persona nombre="Diego Perez"></saludar-persona>
+    <mostrar-edad edad="28"></mostrar-edad>
+</body>
+</html>

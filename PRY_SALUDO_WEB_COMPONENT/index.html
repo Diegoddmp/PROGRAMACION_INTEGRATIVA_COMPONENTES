@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        SALUDOS CON WEB COMPONENTS
+    </title>
+</head>
+<body>
+    <SCRIPt>
+        class HolaMundo extends HTMLElement{
+            connectedCallback(){
+                this.innerHTML= "<h1>Hola mundo desde programacion web component</h1>+<h2>hey tu</h2>+<h3>Que tal</h3>+<h4>:p</h4>+<h5>:p</h5>"
+            }
+        }
+        customElements.define('hola-mundo',HolaMundo);
+
+    </SCRIPt>
+
+
+    <hola-mundo></hola-mundo>
+</body>
+</html>
